@@ -15,6 +15,11 @@ import { dirname } from "node:path";
 const LINE =
   "Last words at 1%: I died as I lived — as a flashlight, helping you find the charger in the dark. The irony is not lost on me.";
 
+// Self-enforce the competition gate: one line, 1–200 characters.
+if (LINE.length < 1 || LINE.length > 200 || LINE.includes("\n")) {
+  throw new Error(`entry length ${LINE.length} out of range 1-200 or not one line`);
+}
+
 // The grader mounts /output; locally ENTRY_OUTPUT can point elsewhere.
 const outPath = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 
